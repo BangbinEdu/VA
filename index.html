@@ -3,25 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cek Nilai Murid</title>
+    <title>PAS VA</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/d/16rll5zsRdwTbR3nF_NmPKwY51tg4tnOn">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <style>
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f0f4f8;
+            background: linear-gradient(45deg, #4ade80, #3b82f6, #a855f7, #f472b6);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
         }
+
+        /* Judul yang lebih fun */
+        h1, h2 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Animasi Background Gradient */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Area mengapung untuk background */
+        .area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; 
+        }
+
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 20%; /* Sedikit membulat tapi kotak */
+        }
+
+        .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 10%; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
         .grade-card {
-            transition: transform 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .grade-card:active {
-            transform: scale(0.98);
+        .grade-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
+
         /* Loading Spinner */
         .loader {
             border: 3px solid #f3f3f3;
@@ -29,7 +103,7 @@
             border-top: 3px solid #3b82f6;
             width: 24px;
             height: 24px;
-            -webkit-animation: spin 1s linear infinite; /* Safari */
+            -webkit-animation: spin 1s linear infinite; 
             animation: spin 1s linear infinite;
         }
         @keyframes spin {
@@ -37,115 +111,116 @@
             100% { transform: rotate(360deg); }
         }
         
-        /* Modal Animation */
-        .modal {
-            transition: opacity 0.25s ease;
-        }
-        body.modal-active {
-            overflow-x: hidden;
-            overflow-y: visible !important;
-        }
+        .modal { transition: opacity 0.25s ease; }
+        body.modal-active { overflow-x: hidden; overflow-y: visible !important; }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
 
+    <!-- Background Animation Elements -->
+    <div class="area">
+        <ul class="circles">
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
+    </div>
+
     <!-- Main Container -->
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden relative">
+    <div class="glass-panel rounded-3xl shadow-2xl w-full max-w-md overflow-hidden relative z-10 mx-auto transform transition-all">
         
         <!-- Header -->
-        <div class="bg-blue-600 p-6 text-center text-white relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-full opacity-10">
-                <i class="fa-solid fa-graduation-cap text-9xl -ml-10 -mt-10 absolute"></i>
+        <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-8 text-center text-white relative overflow-hidden">
+            <!-- Decorative Header Circles -->
+            <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-white opacity-10"></div>
+            <div class="absolute bottom-0 left-0 -ml-8 -mb-8 w-24 h-24 rounded-full bg-white opacity-10"></div>
+            
+            <div class="relative z-10">
+                <div class="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm border border-white/30 shadow-lg">
+                    <i class="fa-solid fa-graduation-cap text-3xl text-white"></i>
+                </div>
+                <h1 class="text-3xl font-bold tracking-wide text-white drop-shadow-md">NILAI PAS VA</h1>
+                <p class="text-blue-100 text-sm mt-2 font-medium bg-white/10 inline-block px-4 py-1 rounded-full">Tahun Ajaran 2024/2025</p>
             </div>
-            <h1 class="text-2xl font-bold relative z-10"><i class="fa-solid fa-school mr-2"></i>NILAI PAS VA</h1>
-            <p class="text-blue-100 text-sm relative z-10 mt-1">Cek Hasil Belajar Siswa</p>
         </div>
 
         <!-- Search Section -->
-        <div class="p-6">
-            <label class="block text-gray-700 text-sm font-bold mb-2" for="nis">
-                Nomor Induk Siswa (NIS)
+        <div class="p-8">
+            <label class="block text-gray-700 text-sm font-bold mb-3 pl-1" for="nis">
+                <i class="fa-solid fa-star text-yellow-400 mr-1"></i> Masukkan NIS Kamu
             </label>
-            <div class="flex gap-2">
-                <div class="relative w-full">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fa-solid fa-id-card text-gray-400"></i>
+            <div class="flex gap-3">
+                <div class="relative w-full group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-id-card text-blue-300 group-focus-within:text-blue-500 transition-colors"></i>
                     </div>
-                    <input type="number" id="nis" class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Masukkan NIS..." onkeypress="handleEnter(event)">
+                    <input type="number" id="nis" class="w-full pl-11 pr-4 py-4 border-2 border-blue-100 rounded-2xl focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all bg-blue-50/30 font-semibold text-gray-700 placeholder-gray-400" placeholder="Contoh: 12345" onkeypress="handleEnter(event)">
                 </div>
-                <button onclick="cariData()" id="btnCari" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center min-w-[60px]">
-                    <i class="fa-solid fa-magnifying-glass" id="iconCari"></i>
+                <button onclick="cariData()" id="btnCari" class="bg-gradient-to-br from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-2xl shadow-lg shadow-blue-500/30 transition-all duration-300 transform active:scale-95 flex items-center justify-center min-w-[70px]">
+                    <i class="fa-solid fa-rocket text-xl" id="iconCari"></i>
                     <div class="loader hidden" id="loader"></div>
                 </button>
             </div>
-            <p class="text-xs text-gray-500 mt-2"><i class="fa-solid fa-circle-info mr-1"></i>Pastikan NIS sesuai dengan data sekolah.</p>
+            <p class="text-xs text-gray-500 mt-3 text-center bg-blue-50 py-2 rounded-lg border border-blue-100">
+                <i class="fa-solid fa-lightbulb text-yellow-500 mr-1"></i> Pastikan NIS sesuai kartu pelajar ya!
+            </p>
         </div>
 
         <!-- Result Section (Hidden by Default) -->
-        <div id="resultSection" class="hidden px-6 pb-6 animate-fade-in-up">
-            <div class="border-t border-gray-100 pt-4">
+        <div id="resultSection" class="hidden px-6 pb-8 animate-fade-in-up">
+            <div class="border-t-2 border-dashed border-gray-200 pt-6">
                 <!-- Student Info -->
-                <div class="text-center mb-6">
-                    <div class="inline-block p-3 rounded-full bg-blue-50 text-blue-600 mb-2">
-                        <i class="fa-solid fa-user-graduate text-2xl"></i>
-                    </div>
+                <div class="text-center mb-6 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
                     <h2 class="text-xl font-bold text-gray-800" id="namaMurid">Nama Siswa</h2>
-                    <p class="text-gray-500 text-sm">NIS: <span id="displayNIS">12345</span></p>
+                    <div class="flex justify-center items-center mt-1 text-gray-500 text-sm font-mono bg-gray-100 inline-flex px-3 py-1 rounded-md">
+                        <i class="fa-solid fa-fingerprint mr-2 text-gray-400"></i>
+                        <span id="displayNIS">12345</span>
+                    </div>
                 </div>
 
                 <!-- Grades Grid -->
-                <div class="grid grid-cols-2 gap-3" id="gradesContainer">
+                <div class="grid grid-cols-2 gap-4" id="gradesContainer">
                     <!-- Template Item (Filled by JS) -->
                 </div>
             </div>
         </div>
         
         <!-- Footer -->
-        <div class="bg-gray-50 p-4 text-center text-xs text-gray-400">
-            &copy; 2025 PAS Va
+        <div class="bg-gray-50/50 p-4 text-center text-xs text-gray-400 font-medium">
+            Dibuat dengan <i class="fa-solid fa-heart text-red-400 mx-1"></i> untuk Siswa Hebat
         </div>
 
     </div>
 
-    <!-- Custom Modal for Errors (Replaces Alert) -->
+    <!-- Custom Modal for Errors -->
     <div id="errorModal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
-        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50"></div>
+        <div class="modal-overlay absolute w-full h-full bg-black opacity-60 backdrop-blur-sm"></div>
         
-        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded-xl shadow-lg z-50 overflow-y-auto transform transition-all scale-95 duration-300">
-            <!-- Header -->
-            <div class="modal-content py-4 text-left px-6">
-                <div class="flex justify-between items-center pb-3">
-                    <p class="text-xl font-bold text-red-600"><i class="fa-solid fa-circle-exclamation mr-2"></i>Perhatian</p>
-                    <div class="modal-close cursor-pointer z-50" onclick="toggleModal()">
-                        <i class="fa-solid fa-xmark text-gray-500 hover:text-red-500"></i>
-                    </div>
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded-3xl shadow-2xl z-50 overflow-y-auto transform transition-all scale-95 duration-300 p-1 border-4 border-white">
+            <div class="bg-red-50 rounded-[20px] p-6 text-center">
+                <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                    <i class="fa-solid fa-face-frown-open"></i>
                 </div>
-
-                <!-- Body -->
-                <div class="my-5 text-gray-600" id="modalMessage">
+                <h3 class="text-xl font-bold text-gray-800 mb-2 font-[Fredoka]">Ups, Ada Masalah!</h3>
+                <div class="text-gray-600 mb-6 text-sm" id="modalMessage">
                     Pesan error disini.
                 </div>
-
-                <!-- Footer -->
-                <div class="flex justify-end pt-2">
-                    <button onclick="toggleModal()" class="px-4 py-2 bg-red-500 p-3 rounded-lg text-white hover:bg-red-600 transition">Tutup</button>
-                </div>
+                <button onclick="toggleModal()" class="w-full py-3 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition shadow-lg shadow-red-500/30">
+                    Coba Lagi
+                </button>
             </div>
         </div>
     </div>
 
     <script>
-        // Konfigurasi URL Google Apps Script
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbykkODs5e1n2SO8zkViH03HEFJm8pS9a3-dWelKls6D1DRdRy8yT96I2aEQ6-qjIWbA/exec';
 
-        // Definisi Mata Pelajaran (Sesuai kolom C-H)
         const subjects = [
-            { key: 'PP', label: 'Pendidikan Pancasila', icon: 'fa-scale-balanced', color: 'text-red-500 bg-red-50' },
-            { key: 'BI', label: 'Bahasa Indonesia', icon: 'fa-book', color: 'text-green-500 bg-green-50' },
-            { key: 'Mtk', label: 'Matematika', icon: 'fa-calculator', color: 'text-blue-500 bg-blue-50' },
-            { key: 'IPAS', label: 'IPAS', icon: 'fa-flask', color: 'text-purple-500 bg-purple-50' },
-            { key: 'SR', label: 'Seni Rupa', icon: 'fa-palette', color: 'text-pink-500 bg-pink-50' },
-            { key: 'PLBJ', label: 'PLBJ', icon: 'fa-map-location-dot', color: 'text-orange-500 bg-orange-50' }
+            { key: 'PP', label: 'Pendidikan Pancasila', icon: 'fa-scale-balanced', color: 'text-red-500 bg-red-100', border: 'border-red-200' },
+            { key: 'BI', label: 'Bahasa Indonesia', icon: 'fa-book-open', color: 'text-green-600 bg-green-100', border: 'border-green-200' },
+            { key: 'Mtk', label: 'Matematika', icon: 'fa-calculator', color: 'text-blue-600 bg-blue-100', border: 'border-blue-200' },
+            { key: 'IPAS', label: 'IPAS', icon: 'fa-flask', color: 'text-purple-600 bg-purple-100', border: 'border-purple-200' },
+            { key: 'SR', label: 'Seni Rupa', icon: 'fa-palette', color: 'text-pink-500 bg-pink-100', border: 'border-pink-200' },
+            { key: 'PLBJ', label: 'PLBJ', icon: 'fa-map-location-dot', color: 'text-orange-600 bg-orange-100', border: 'border-orange-200' }
         ];
 
         function handleEnter(e) {
@@ -184,22 +259,18 @@
             const loader = document.getElementById('loader');
             const resultSection = document.getElementById('resultSection');
 
-            // Reset UI
             resultSection.classList.add('hidden');
 
-            // Validasi Input
             if (!nis) {
-                toggleModal("Mohon masukkan NIS terlebih dahulu.");
+                toggleModal("Mohon masukkan NIS terlebih dahulu ya!");
                 return;
             }
 
-            // Loading State
             btn.disabled = true;
             icon.classList.add('hidden');
             loader.classList.remove('hidden');
 
             try {
-
                 const response = await fetch(`${SCRIPT_URL}?action=search&nis=${nis}`);
                 
                 if (!response.ok) {
@@ -209,37 +280,32 @@
                 const data = await response.json();
 
                 if (data.status === 'success' || data.result === 'success') {
-                    tampilkanData(data.data); // Asumsi data.data berisi objek siswa
+                    tampilkanData(data.data); 
                 } else {
-                    toggleModal(data.message || "Data siswa tidak ditemukan untuk NIS tersebut.");
+                    toggleModal(data.message || "Yah, NIS kamu belum ketemu nih. Coba cek lagi ya!");
                 }
 
             } catch (error) {
                 console.error('Error:', error);
-
+                
+                // --- FALLBACK UNTUK DEMO/PREVIEW JIKA FETCH GAGAL KARENA CORS --- 
                 if (window.location.hostname.includes('googleusercontent') || error.message.includes('Failed to fetch')) {
-                     // Simulasi data jika fetch gagal karena pembatasan environment
-                     // Untuk testing logika tampilan
-                    /* console.log("Mode Simulasi Aktif (karena fetch error di preview)");
+                    /* Uncomment baris di bawah ini jika ingin simulasi data saat testing lokal/preview
                     const mockData = {
-                        nama: "Siswa Simulasi (Fetch Error)",
+                        nama: "Siswa Simulasi (Contoh)",
                         nis: nis,
-                        nilai: {
-                            PP: 85, BI: 88, Mtk: 90, IPAS: 82, SR: 95, PLBJ: 80
-                        }
+                        nilai: { PP: 85, BI: 88, Mtk: 90, IPAS: 82, SR: 95, PLBJ: 80 }
                     };
                     tampilkanData(mockData);
                     btn.disabled = false;
                     icon.classList.remove('hidden');
                     loader.classList.add('hidden');
-                    return;
+                    return; 
                     */
-                   // End Fallback
                 }
-
-                toggleModal("Terjadi kesalahan koneksi atau data tidak ditemukan. Pastikan URL App Script benar dan diset ke 'Anyone'.");
+                
+                toggleModal("Sepertinya ada gangguan koneksi. Coba refresh halaman atau hubungi Guru ya.");
             } finally {
-                // Restore Button State
                 btn.disabled = false;
                 icon.classList.remove('hidden');
                 loader.classList.add('hidden');
@@ -251,34 +317,38 @@
             document.getElementById('displayNIS').textContent = siswa.nis;
 
             const container = document.getElementById('gradesContainer');
-            container.innerHTML = ''; // Clear previous
+            container.innerHTML = ''; 
 
-            // Loop subjek untuk membuat kartu nilai
             subjects.forEach(sub => {
-                // Ambil nilai raw. Cek undefined/null/empty string agar nilai 0 tetap muncul.
                 let rawNilai = siswa.nilai && (siswa.nilai[sub.key] !== undefined && siswa.nilai[sub.key] !== null && siswa.nilai[sub.key] !== "") ? siswa.nilai[sub.key] : '-';
                 
-                // Format ke 2 angka di belakang koma jika itu angka valid
                 let displayNilai = rawNilai;
                 if (rawNilai !== '-' && !isNaN(parseFloat(rawNilai))) {
-                    // toFixed(2) akan membulatkan dan memastikan 2 desimal
                     displayNilai = parseFloat(rawNilai).toFixed(2);
                 }
                 
+                // Style kartu yang lebih cerah
                 const card = document.createElement('div');
-                card.className = 'grade-card bg-white border border-gray-200 rounded-xl p-3 flex flex-col items-center justify-center shadow-sm hover:shadow-md';
+                card.className = `grade-card bg-white border-b-4 ${sub.border} rounded-2xl p-3 flex flex-col items-center justify-center shadow-sm hover:shadow-lg relative overflow-hidden group`;
                 
+                // Efek hover background
                 card.innerHTML = `
-                    <div class="w-10 h-10 rounded-full ${sub.color} flex items-center justify-center mb-2">
-                        <i class="fa-solid ${sub.icon}"></i>
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="w-12 h-12 rounded-2xl ${sub.color} flex items-center justify-center mb-2 z-10 shadow-sm transform group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid ${sub.icon} text-lg"></i>
                     </div>
-                    <span class="text-xs text-gray-500 font-medium mb-1">${sub.key}</span>
-                    <span class="text-lg font-bold text-gray-800">${displayNilai}</span>
+                    <span class="text-xs text-gray-500 font-bold mb-1 z-10 text-center leading-tight h-8 flex items-center justify-center">${sub.label}</span>
+                    <span class="text-xl font-[Fredoka] font-bold text-gray-800 z-10 bg-gray-50 px-3 py-1 rounded-lg w-full text-center">${displayNilai}</span>
                 `;
                 container.appendChild(card);
             });
 
             document.getElementById('resultSection').classList.remove('hidden');
+            
+            // Auto scroll to result sedikit
+            setTimeout(() => {
+                document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
         }
     </script>
 </body>
